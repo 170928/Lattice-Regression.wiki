@@ -72,6 +72,8 @@ Lattice를 활용한 test sample의 evaluation은 training set의 size에 영향
 
 Digital color management 분야에서 interpolated look-up table (LUT) 접근법은 real-time performance 상황에서 매 초마다 수백만의 evaluation을 요구하는 상황에서 가장 인기있는 사용법이다.
 
+> http://www.cemtool.co.kr/education/5_AdvancedEngineeringMathematics/scr/chapter/7.htm 에서 interpolation error의 개념을 살펴보았습니다.
+
 training data와 함께 시작해서 반드시 lattice를 학습해야하는 분야에서, 기존의 접근법은 문제를 가진다. training data로부터 function을 추론한다. 그리고 추론된 function을 lattice point에서 평가한다. 그러나 이것은 function을 평가할 때 lattice node들로부터의 보간의 효과를 고려하지 않아 suboptimal을 제공하게된다. 이는 다시말해 lattice output들을 통해서 training data를 보간을 통해서 정확히 다시 만들어 낼 수 있어? 라는 문제이다.
 
 그래서 Iterative post-processing solution을 통해 post-interpolation error를 줄이기 위한 방법으로 lattice를 지속적으로 update하는 연구들이 이루어 졌다.
