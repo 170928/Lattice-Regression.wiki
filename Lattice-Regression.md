@@ -14,7 +14,57 @@
 
 domain이 알려져 있거나, bounded 되어있는 경우에서의 함수를 근사화 시킬 때, 효과적인 regression을 위한 접근법은 domain 내의 value들의 regular lattice를 저장하는 방법이다. 규칙적인 점의 배열을 격자(lattice)라고도 한다. lattice vertice들로부터 test sample을 interpolate (보간)을 수행한다. 
 
-> http://darkpgmr.tistory.com/117 에서 1D Interpolation에 대한 기본적인 개념을 참조할 수 있다. 
+이 논문의 이해를 위해 Interpolation에 대해서 얘기를 적어보겠다. 
+
+> http://darkpgmr.tistory.com/117 에서 Interpolation에 대한 기본적인 개념을 공부할 수 있으며 일부를 발췌해왔다. 
 
 > Interpolation(인터폴레이션, 보간)이란 알려진 지점의 값 사이(중간)에 위치한 값을 알려진 값으로부터 추정하는 것을 말한다.예를 들어, 어떤 사람이 20살일때 키와 40살에서의 키를 보고 30살에서의 키를 추측하는 것은 interpolation이라고 한다. 
+
+> 아래 그림에서 x1, x2에서 데이터 값을 알고 있을 때 x1<=xi<=x2에서 값을 추정하는 것은 interpolation이고 범위 밖인 xj에서 값을 추정하는 것은 extrapolation이라 한다.
+
+![](https://user-images.githubusercontent.com/40893452/42389625-430bff62-8184-11e8-90c3-1c7b50a06d4e.png)
+
+> 두 지점을 보간하는 방법은 polynomial 보간, spline 보간 등 여러 가지가 있으나 그 중 선형 보간법(linear interpolation)은 두 지점 사이의 값을 추정할 때 그 값을 두 지점과의 직선 거리에 따라 선형적으로 결정하는 방법이다.
+
+> 두 지점 x1, x2에서의 데이터 값이 각각 f(x1), f(x2)일 때, x1, x2 사이의 임의의 지점 x (x1≤x≤x2)에서의 데이터 값 f(x)는 선형보간법을 사용할 경우 다음과 같이 계산된다.
+
+![](https://t1.daumcdn.net/cfile/tistory/2320753852D3A66F03)
+
+> 단, d1은 x에서 x1까지의 거리, d2는 x에서 x2까지의 거리.
+
+![](https://t1.daumcdn.net/cfile/tistory/2279BF3852D3A61413)
+
+>  원래는 f(x) = f(x1) + d1/(d1+d2)*(f(x2)-f(x1)) 인데, 이를 정리하면 식 (1)이 나온다. 만일 거리의 비를 합이 1이 되도록 정규화하면 즉, α = d1/(d1+d2), β = d2/(d1+d2)라 잡으면 식 (1)은 다음과 같이 좀더 단순화될 수 있다 (α + β = 1).
+
+![](https://t1.daumcdn.net/cfile/tistory/222A9C3F52D3B4150D)
+
+> 수업시간에 배운 affine form 의 수식이 된다!
+
+> Bilinear Interpolation의 경우는 우리 말로 적자면 쌍선형 보간법, 또는 이중선형 보간법 정도가 되며 1차원에서의 선형 보간법을 2차원으로 확장한 것이다.
+
+> Bilinear interpolation 방법을 설명하기 위해 아래 그림과 같이 직사각형의 네 꼭지점에서의 값이 주어져 있을 때, 이 사각형의 변 및 내부의 임의의 점에서의 값을 추정하는 문제를 생각해 보자.
+
+![](https://t1.daumcdn.net/cfile/tistory/2220224D52D3B98204)
+
+> 그림과 같이 점 P에서 x축 방향으로 사각형의 변까지의 거리를 w1, w2, y축 방향으로 거리를 h1, h2라 하고, 알려진 네 점에서의 데이터 값을 A, B, C, D라 할 때, P에서의 데이터 값은 bilinear interpolation에 의해 다음과 같이 계산된다 (단, α=h1/(h1+h2), β=h2/(h1+h2), p=w1/(w1+w2), q=w2/(w1+w2)).
+
+![](https://t1.daumcdn.net/cfile/tistory/2207424652D3B5AF07)
+
+> 계산 원리는 쉽게 짐작할 수 있듯이 A, B를 보간하여 M을 얻고 C, D를 보간하여 N을 얻은 후에 M, N을 보간하여 P를 얻는 방식이다. 또는 그 순서를 바꾸어 U와 V를 먼저 얻은 후에 U, V를 보간해도 동일한 결과를 얻을 수 있다.
+
+> 그런데, 위의 보간 방법은 원래의 데이터의 위치가 직사각형을 이룰 경우에만 적용할 수 있는 방법이다. 만일 아래 그림처럼 임의의 형태의 사각형에서 사각형 내부를 보간하고자 할 때에는 어떻게 해야 할까?
+
+![](https://t1.daumcdn.net/cfile/tistory/212DDF4852D3BB7D26)
+
+> 이 경우에는 아래 그림처럼 원래의 사각형을 어떤 직사각형으로 워핑(warping)시킨 후 워핑된 사각형에서 보간(interpolation)을 수행하면 된다.워핑할 사각형은 임의의 직사각형이 가능하지만 편의상 네 꼭지점의 좌표가 (0,0), (0,1), (1,1), (1,0)인 단위 정사각형으로 워핑시킨다고 하자.
+
+![](https://t1.daumcdn.net/cfile/tistory/2222AF3552D3BFDB2A)
+
+> 이 경우 보간 방법은 원래 사각형의 네점 ABCD를 A'B'C'D'으로 변환시키는 선형변환(linear transformation) T를 구한 후, 구한 T를 이용하여 P를 변환시킨 P'를 구하고 단위 정사각형에서 bilinear interpolation을 수행하면 된다. 선형변환 T는 2D homography 를 통해서 구할 수 있다. 
+
+> Trilinear Interpolation은 삼선형 보간법 정도로 번역할 수 있겠으며 1차원에서의 선형보간법을 3차원으로 확장한 것이다. Trilinear interpolation 방법은 3차원 공간에서 8개의 꼭지점으로 이루어진 육면체의 변 및 내부의 임의의 점에서의 데이터 값을 선형적으로 보간하는 방법을 일컫는 말이다.
+
+![](https://t1.daumcdn.net/cfile/tistory/260ACF3952D3C6AC2C)
+
+> Trilinear interpolation 방법은 위 그림과 같이 bilinear interpolation과 원리는 동일하며 P에서의 보간값을 구하기 위해 먼저 M, N에서의 값을 보간하고 이로부터 R에서의 값을 보간한다. 마찬가지로 U, V에서의 값을 보간한 후 이로부터 S에서의 값을 보간한다. 마지막으로 R, S로부터 P를 보간한다. 만일 원래의 데이터 점들이 직육면체를 이루지 않을 경우에는 bilinear interpolation에서 설명한 방법과 마찬가지로 원래의 육면체를 임의의 직육면체로 매핑(워핑)한 후 워핑된 직육면체에서 보간값을 계산하는 방법을 사용한다.
 
