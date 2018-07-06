@@ -68,3 +68,16 @@ domain이 알려져 있거나, bounded 되어있는 경우에서의 함수를 �
 
 > Trilinear interpolation 방법은 위 그림과 같이 bilinear interpolation과 원리는 동일하며 P에서의 보간값을 구하기 위해 먼저 M, N에서의 값을 보간하고 이로부터 R에서의 값을 보간한다. 마찬가지로 U, V에서의 값을 보간한 후 이로부터 S에서의 값을 보간한다. 마지막으로 R, S로부터 P를 보간한다. 만일 원래의 데이터 점들이 직육면체를 이루지 않을 경우에는 bilinear interpolation에서 설명한 방법과 마찬가지로 원래의 육면체를 임의의 직육면체로 매핑(워핑)한 후 워핑된 직육면체에서 보간값을 계산하는 방법을 사용한다.
 
+Lattice를 활용한 test sample의 evaluation은 training set의 size에 영향을 받지 않으며 input space의 차원에 따라 exponential하게 연산 요구랑이 증가 하게 된다. 
+
+Digital color management 분야에서 interpolated look-up table (LUT) 접근법은 real-time performance 상황에서 매 초마다 수백만의 evaluation을 요구하는 상황에서 가장 인기있는 사용법이다.
+
+training data와 함께 시작해서 반드시 lattice를 학습해야하는 분야에서, 기존의 접근법은 문제를 가진다. training data로부터 function을 추론한다. 그리고 추론된 function을 lattice point에서 평가한다. 그러나 이것은 function을 평가할 때 lattice node들로부터의 보간의 효과를 고려하지 않아 suboptimal을 제공하게된다. 이는 다시말해 lattice output들을 통해서 training data를 보간을 통해서 정확히 다시 만들어 낼 수 있어? 라는 문제이다.
+
+그래서 Iterative post-processing solution을 통해 post-interpolation error를 줄이기 위한 방법으로 lattice를 지속적으로 update하는 연구들이 이루어 졌다.
+
+이 논문에서는 "lattice regression"이라고 부르는 새로운 해결법을 제시한다. 이 방법은 모든 lattice output들을 training data에서 정규화된 보간 에러 (regularized interpolation error) 를 최소화하는 것을 협력적으로 평가하는 방법이다. 
+
+# **[Lattice Regression]**
+
+
