@@ -95,6 +95,16 @@ training data를 통해 lattice를 학습해야하는 분야에서, 기존의 �
 
 이 논문에서는 이를 해결하기 위해서 2개의 정규화(regularization) 방법을 통해 보간 에러의 감소를 이루려고 한다.
 
+> 앞에서 언급한 LUT (Look Up Table) 이란 무엇일까?
+
+> http://api.unrealengine.com/KOR/Engine/Rendering/PostProcessEffects/UsingLUTs/
+
+> http://montoo.tistory.com/52 에서 기본적인 개념을 소개하고 있다.
+
+
+
+
+
 ## Empirical Risk
  
 data는 
@@ -120,3 +130,4 @@ output은 p x n 의 행렬 Y 로 구성이 된다.
 이때 lattice 는 m 개의 노드들로 구성이 되어있다고 가정 한다.
 
 ![](https://user-images.githubusercontent.com/40893452/42406944-17bc42a4-81ed-11e8-9885-1151fbab6710.png)
+
