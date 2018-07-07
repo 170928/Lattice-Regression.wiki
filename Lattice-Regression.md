@@ -77,12 +77,46 @@ Digital color management 분야에서 interpolated look-up table (LUT) 접근법
 
 > https://www.youtube.com/watch?v=Rm9xqpQs5eg
 
-training data와 함께 시작해서 반드시 lattice를 학습해야하는 분야에서, 기존의 접근법은 문제를 가진다. training data로부터 function을 추론한다. 그리고 추론된 function을 lattice point에서 평가한다. 그러나 이것은 function을 평가할 때 lattice node들로부터의 보간의 효과를 고려하지 않아 suboptimal을 제공하게된다. 이는 다시말해 lattice output들을 통해서 training data를 보간을 통해서 정확히 다시 만들어 낼 수 있어? 라는 문제이다.
+training data를 통해 lattice를 학습해야하는 분야에서, 기존의 접근법은 문제를 가진다. training data로부터 function을 추정하며 추정된 function을 lattice point를 가지고 평가한다. 그러나 function을 평가할 때 lattice node들로부터의 보간의 효과를 고려하지 않아 suboptimal을 제공하게된다. 이는 다시말해 lattice output들을 통해서 training data를 보간을 통해서 정확히 다시 만들어 낼 수 있어? 라는 문제이다.
+
+> 고차 다항식보간의 위험성이며 다항식 차수가 높아지면 진동 발생 위험이 있고 고차다항식의 경우 반올림 오차에 민감하여 불량한 조건이 되기 쉽기 때문이다
 
 그래서 Iterative post-processing solution을 통해 post-interpolation error를 줄이기 위한 방법으로 lattice를 지속적으로 update하는 연구들이 이루어 졌다.
+
+> 데이터 입력단계에서 입력된 소정수치에 대해 해석수단을 이용하여 해석을 실행하고, 해석을 통해 출력되는 데이터를 계산하여 시뮬레이션을 하는 시뮬레이션단계, 시뮬레이션 수행 도중 오류가 발생하여 시뮬레이션 수행이 실패하면, 보간법을 이용하여 반복적으로 오류를 수정
 
 이 논문에서는 "lattice regression"이라고 부르는 새로운 해결법을 제시한다. 이 방법은 모든 lattice output들을 training data에서 정규화된 보간 에러 (regularized interpolation error) 를 최소화하는 것을 협력적으로 평가하는 방법이다. 
 
 # **[Lattice Regression]**
 
+이 논문에서 제안하는 lattice regression 방법은 training data를 정확하게 보간할 수 있는 lattice node를 위한 lattice output들을 협력적으로 선택하는 방법이다. 선형 보간법이 squared error of training data를 최소화하는 lattice node output 을 위한 해결 방법으로 변환될 수 있다는 것이 이 추정 방법의 핵심이다. 
 
+그러나 추정 방법의 문제는 training data가 충분하지 않다면 unique한 solution이 나오지 않는다는 것이다. 그러므로 이 추정에서의 다양한 variance를 줄이기 위해서 training data에 정확하게 fitting 시키는 것을 피하는 것이 좋은 방법이다. 
+
+이 논문에서는 이를 해결하기 위해서 2개의 정규화(regularization) 방법을 통해 보간 에러의 감소를 이루려고 한다.
+
+## Empirical Risk
+ 
+data는 
+
+![](https://user-images.githubusercontent.com/40893452/42406927-dbb16a8c-81ec-11e8-80e8-8a965736efa2.png) 
+
+의 d 차원 공간에서 가져온다고 생각한다. 즉, 데이터 x(i) 는 d 개의 feature로 구성되어있다고 고려.
+
+그리고 lattice의 output이 되는 결과는 
+
+![](https://user-images.githubusercontent.com/40893452/42406934-e9356fc8-81ec-11e8-9733-42bb6d52653f.png)
+
+의 p 차원 공간으로 매핑된다고 한다.
+
+![](https://user-images.githubusercontent.com/40893452/42406937-f1bcf576-81ec-11e8-94a0-9fe57bbf7458.png)
+
+데이터는 이와같이 d x n 의 행렬 X 로 구성이 된다.
+
+![](https://user-images.githubusercontent.com/40893452/42406938-fc8224ea-81ec-11e8-9f81-b1b76fd4a291.png)
+
+output은 p x n 의 행렬 Y 로 구성이 된다.
+
+이때 lattice 는 m 개의 노드들로 구성이 되어있다고 가정 한다.
+
+![](https://user-images.githubusercontent.com/40893452/42406944-17bc42a4-81ed-11e8-9885-1151fbab6710.png)
