@@ -131,3 +131,5 @@ output은 p x n 의 행렬 Y 로 구성이 된다.
 
 ![](https://user-images.githubusercontent.com/40893452/42406944-17bc42a4-81ed-11e8-9885-1151fbab6710.png)
 
+> LUT 에 대한 참조 https://help.videovillage.co/article/7-what-is-a-lut
+
